@@ -1,0 +1,262 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sagarmatha Engineering College</title>
+<meta name="description" content="Sagarmatha Engineering College - Engineering education rooted in practice, innovation and integrity.">
+<style>
+  :root {
+    --navy: #0b2545;
+    --blue: #13508f;
+    --sky: #8dc3ff;
+    --gold: #f2a900;
+    --light: #f4f7fb;
+    --text: #1d2733;
+    --muted: #5a6877;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); line-height: 1.6; background: var(--white); }
+  a { color: inherit; text-decoration: none; }
+  .container { width: min(1120px, 92%); margin: 0 auto; }
+  section { padding: 80px 0; }
+  h2 { font-size: 2rem; color: var(--navy); margin-bottom: 12px; }
+  .lead { color: var(--muted); max-width: 640px; margin-bottom: 40px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: .8rem; color: var(--gold); font-weight: 700; margin-bottom: 8px; display: block; }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 50; background: var(--navy); color: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,.2); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.1rem; }
+  .logo { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: var(--navy); display: grid; place-items: center; font-weight: 800; }
+  nav ul { display: flex; gap: 26px; list-style: none; }
+  nav a { font-size: .95rem; opacity: .9; transition: .2s; }
+  nav a:hover { color: var(--gold); opacity: 1; }
+  .btn { display: inline-block; padding: 12px 26px; border-radius: 6px; font-weight: 600; transition: .2s; cursor: pointer; border: 2px solid transparent; }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-gold:hover { background: #ffc233; }
+  .btn-outline { border-color: var(--white); color: var(--white); }
+  .btn-outline:hover { background: var(--white); color: var(--navy); }
+
+  /* Hero */
+  .hero { background: linear-gradient(135deg, rgba(11,37,69,.95), rgba(19,80,143,.88)), repeating-linear-gradient(45deg, #0b2545, #0b2545 12px, #0d2b50 12px, #0d2b50 24px); color: var(--white); padding: 120px 0 110px; position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; right: -80px; bottom: -2px; width: 560px; height: 260px; background: rgba(255,255,255,.07); clip-path: polygon(0 100%, 28% 40%, 42% 62%, 66% 8%, 100% 100%); }
+  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.15; max-width: 760px; margin-bottom: 20px; }
+  .hero h1 span { color: var(--gold); }
+  .hero p { max-width: 580px; font-size: 1.1rem; opacity: .92; margin-bottom: 32px; }
+  .hero .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  /* Stats */
+  .stats { background: var(--white); margin-top: -50px; position: relative; z-index: 5; padding: 0; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--white); border-radius: 10px; box-shadow: 0 10px 30px rgba(11,37,69,.15); }
+  .stat { padding: 30px 20px; text-align: center; border-right: 1px solid #e6ecf3; }
+  .stat:last-child { border-right: none; }
+  .stat strong { display: block; font-size: 2rem; color: var(--blue); }
+  .stat span { color: var(--muted); font-size: .9rem; }
+
+  /* Cards */
+  .grid { display: grid; gap: 24px; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .card { background: var(--white); border: 1px solid #e3eaf2; border-radius: 10px; padding: 28px; transition: .25s; }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(11,37,69,.12); border-color: var(--sky); }
+  .card .icon { width: 50px; height: 50px; border-radius: 10px; background: var(--light); color: var(--blue); display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 16px; }
+  .card h3 { color: var(--navy); margin-bottom: 8px; font-size: 1.2rem; }
+  .card p { color: var(--muted); font-size: .95rem; }
+  .card .tag { display: inline-block; margin-top: 14px; font-size: .8rem; font-weight: 600; color: var(--blue); background: var(--light); padding: 4px 10px; border-radius: 20px; }
+
+  .alt { background: var(--light); }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+  .about-visual { height: 340px; border-radius: 12px; background: linear-gradient(160deg, var(--blue), var(--navy)); position: relative; overflow: hidden; }
+  .about-visual::before { content: ""; position: absolute; inset: auto 0 0 0; height: 70%; background: rgba(255,255,255,.12); clip-path: polygon(0 100%, 25% 35%, 40% 60%, 65% 5%, 100% 100%); }
+  .about-visual::after { content: "Est. Excellence"; position: absolute; left: 22px; bottom: 20px; color: var(--white); font-weight: 700; letter-spacing: 1px; }
+  .checks { list-style: none; margin-top: 20px; }
+  .checks li { padding-left: 28px; position: relative; margin-bottom: 10px; color: var(--muted); }
+  .checks li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 800; }
+
+  /* Admission */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+  .step { background: var(--white); border-radius: 10px; padding: 26px; border-top: 4px solid var(--gold); box-shadow: 0 4px 14px rgba(11,37,69,.07); }
+  .step::before { counter-increment: s; content: "0" counter(s); font-size: 1.8rem; font-weight: 800; color: var(--sky); display: block; margin-bottom: 6px; }
+  .step h3 { color: var(--navy); font-size: 1.05rem; margin-bottom: 6px; }
+  .step p { color: var(--muted); font-size: .92rem; }
+
+  /* CTA */
+  .cta { background: var(--navy); color: var(--white); text-align: center; }
+  .cta h2 { color: var(--white); }
+  .cta p { opacity: .85; margin: 0 auto 28px; max-width: 560px; }
+
+  /* Contact */
+  .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; }
+  .contact ul { list-style: none; margin-top: 20px; }
+  .contact li { margin-bottom: 14px; color: var(--muted); }
+  .contact li b { color: var(--navy); display: block; }
+  form { display: grid; gap: 14px; }
+  input, textarea, select { width: 100%; padding: 13px 14px; border: 1px solid #cfd9e5; border-radius: 6px; font: inherit; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--sky); border-color: var(--blue); }
+  textarea { min-height: 120px; resize: vertical; }
+  form button { border: none; }
+
+  footer { background: #071a31; color: #b8c4d3; padding: 30px 0; font-size: .9rem; }
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+    .grid-3, .steps, .contact, .about { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: none; }
+    section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="brand"><span class="logo">S</span> Sagarmatha Engineering College</a>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#admission">Admission</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#admission" class="btn btn-gold">Apply Now</a>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="container">
+      <h1>Engineering the future, <span>reaching new heights.</span></h1>
+      <p>Sagarmatha Engineering College offers practice-oriented technical education that prepares students to design, build and lead in a changing world.</p>
+      <div class="actions">
+        <a href="#admission" class="btn btn-gold">Start Your Application</a>
+        <a href="#programs" class="btn btn-outline">Explore Programs</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat"><strong>4+</strong><span>Engineering Programs</span></div>
+        <div class="stat"><strong>50+</strong><span>Qualified Faculty</span></div>
+        <div class="stat"><strong>10+</strong><span>Modern Laboratories</span></div>
+        <div class="stat"><strong>1000+</strong><span>Students &amp; Alumni</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container about">
+      <div class="about-visual" role="img" aria-label="Mountain graphic"></div>
+      <div>
+        <span class="eyebrow">About Us</span>
+        <h2>Education rooted in practice, innovation and integrity</h2>
+        <p class="lead" style="margin-bottom:0">Named after the world's highest peak, our college sets high goals for every learner. We combine strong theoretical foundations with hands-on laboratory work, projects and industry exposure.</p>
+        <ul class="checks">
+          <li>Outcome-based curriculum aligned with industry needs</li>
+          <li>Hands-on labs, workshops and capstone projects</li>
+          <li>Mentorship, research and internship opportunities</li>
+          <li>Supportive, inclusive and disciplined campus culture</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs" class="alt">
+    <div class="container">
+      <span class="eyebrow">Academics</span>
+      <h2>Our Programs</h2>
+      <p class="lead">Undergraduate programs designed around core engineering fundamentals and modern technologies.</p>
+      <div class="grid grid-3">
+        <article class="card"><div class="icon">💻</div><h3>Computer Engineering</h3><p>Programming, data structures, operating systems, networks and software development.</p><span class="tag">B.E. · 4 Years</span></article>
+        <article class="card"><div class="icon">⚡</div><h3>Electronics &amp; Communication</h3><p>Embedded systems, microprocessors, electromagnetics and data communications.</p><span class="tag">B.E. · 4 Years</span></article>
+        <article class="card"><div class="icon">🏗️</div><h3>Civil Engineering</h3><p>Structural design, surveying, construction technology and sustainable infrastructure.</p><span class="tag">B.E. · 4 Years</span></article>
+        <article class="card"><div class="icon">⚙️</div><h3>Mechanical Engineering</h3><p>Thermodynamics, machine design, manufacturing and automation.</p><span class="tag">B.E. · 4 Years</span></article>
+        <article class="card"><div class="icon">🔌</div><h3>Electrical Engineering</h3><p>Power systems, machines, control systems and renewable energy.</p><span class="tag">B.E. · 4 Years</span></article>
+        <article class="card"><div class="icon">🎓</div><h3>Postgraduate Studies</h3><p>Advanced coursework and research opportunities for graduates.</p><span class="tag">M.Sc. · 2 Years</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="facilities">
+    <div class="container">
+      <span class="eyebrow">Campus</span>
+      <h2>Facilities &amp; Student Life</h2>
+      <p class="lead">Everything needed to learn, build and grow in one place.</p>
+      <div class="grid grid-3">
+        <article class="card"><div class="icon">🔬</div><h3>Laboratories</h3><p>Well-equipped labs for electronics, microprocessors, networks, materials and more.</p></article>
+        <article class="card"><div class="icon">📚</div><h3>Library &amp; Resources</h3><p>Textbooks, journals, digital resources and quiet study spaces.</p></article>
+        <article class="card"><div class="icon">🚀</div><h3>Innovation Club</h3><p>Robotics, IoT and software clubs, hackathons and project showcases.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="admission" class="alt">
+    <div class="container">
+      <span class="eyebrow">Admission</span>
+      <h2>How to Apply</h2>
+      <p class="lead">A simple four-step process to begin your engineering journey.</p>
+      <div class="steps">
+        <div class="step"><h3>Check Eligibility</h3><p>Review the program requirements and entrance criteria.</p></div>
+        <div class="step"><h3>Submit Application</h3><p>Fill in the form and upload the required documents.</p></div>
+        <div class="step"><h3>Entrance Exam</h3><p>Appear in the entrance examination or submit valid scores.</p></div>
+        <div class="step"><h3>Enroll</h3><p>Complete admission formalities and join orientation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Ready to climb higher?</h2>
+      <p>Admissions are open. Take the first step towards a career in engineering.</p>
+      <a href="#contact" class="btn btn-gold">Contact Admissions</a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container contact">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2>Get in Touch</h2>
+        <p class="lead" style="margin-bottom:0">Have questions about programs or admission? Send us a message.</p>
+        <ul>
+          <li><b>Address</b>Sagarmatha Engineering College, Your City, Nepal</li>
+          <li><b>Phone</b>+977-XXX-XXXXXXX</li>
+          <li><b>Email</b>info@sagarmathaengineering.edu.np</li>
+          <li><b>Office Hours</b>Sunday – Friday, 10:00 AM – 5:00 PM</li>
+        </ul>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('Thank you! Your message has been noted.'); this.reset();">
+        <input type="text" placeholder="Full name" required="">
+        <input type="email" placeholder="Email address" required="">
+        <select required="">
+          <option value="">Program of interest</option>
+          <option>Computer Engineering</option>
+          <option>Electronics &amp; Communication</option>
+          <option>Civil Engineering</option>
+          <option>Mechanical Engineering</option>
+          <option>Electrical Engineering</option>
+        </select>
+        <textarea placeholder="Your message" required=""></textarea>
+        <button type="submit" class="btn btn-gold">Send Message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <span>© 2026 Sagarmatha Engineering College. All rights reserved.</span>
+    <span>Engineering the future, reaching new heights.</span>
+  </div>
+</footer>
+
+
+
+</body></html>
