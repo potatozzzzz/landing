@@ -1,0 +1,85 @@
+<!-- 
+<p class="para-1">Paragraph 1</p>
+<p class="para-1">Paragraph 2</p>
+<p class="para-2">Paragraph 3</p>
+<p class="para-3">Paragraph 4</p>
+<p class="para-4">Paragraph 5</p>
+<p>Paragraph 6</p>
+
+<button onclick="class1function()">Button-1</button>
+<button onclick="class2function()">Button-2</button>
+<button onclick="ID1function()">Button-3</button>
+<button onclick="ID2function()">Button-4</button>
+<button onclick="TagFunction()">Button-5</button>
+
+<script>
+    // function class1function(){
+    // let items=document.getElementsByClassName("para-1");
+    // for (let i=0;i<items.length;i++)
+    //     items[i].style.backgroundColor="blue";
+    
+    // }
+
+    //  function class2function(){
+    // let items=document.getElementsByClassName("para-2");
+    // for (let i=0;i<items.length;i++)
+    //     items[i].style.backgroundColor="red";
+    
+    // }
+
+    //  function ID1function(){
+    // let items=document.getElementsByClassName("para-3");
+    // for (let i=0;i<items.length;i++)
+    //     items[i].style.backgroundColor="green";
+    
+    // }
+
+    //  function ID2function(){
+    // let items=document.getElementsByClassName("para-4");
+    // for (let i=0;i<items.length;i++)
+    //     items[i].style.backgroundColor="red";
+    
+    // }
+    function class1function(){
+    let items=document.querySelector("para-1");
+    console.log(items)
+   
+        items.style.backgroundColor="blue";
+    
+    }
+
+     function class2function(){
+    let items=document.querySelectorAll("para-1");
+    for (let i=0;i<items.length;i++)
+        items[i].style.backgroundColor="red";
+    
+    }
+
+     function ID1function(){
+    let items=document.getElementsById("para-3");
+
+        items.style.backgroundColor="green";
+    
+    }
+
+     function ID2function(){
+    let items=document.getElementsByClassName("para-4");
+    for (let i=0;i<items.length;i++)
+        items[i].style.backgroundColor="red";
+    
+    }
+
+
+</script> -->
+
+<button id="btn">Click Me</button>
+<p id="count">0</p>
+
+
+<script>
+let c = 0;
+document.getElementById("btn").addEventListener("click", function () {
+  c++;
+  document.getElementById("count").innerHTML = c;
+});
+</script>

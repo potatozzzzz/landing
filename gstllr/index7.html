@@ -1,0 +1,43 @@
+<p class="para-1">P1</p>
+<p class="para-1">p2</p>
+<p class="para-2">P3</p>
+<p id="para-3">P4</p>
+<p id="para-4">P5</p>
+<p>P6</p>
+
+<button onclick="func1()">First</button>
+<button onclick="func2()">Second</button>
+<button onclick="func3()">ID1</button>
+<button onclick="func4()">ID2</button>
+<button onclick="funcTag()">Tag</button>
+
+<script>
+    function func1(){
+       let items=document.getElementsByClassName("para-1");
+        for(let i=0;i<items.length;i++){
+            items[i].style.color="red";
+        }
+    }
+      function func2(){
+        items=document.getElementsByClassName("para-2");
+            items[0].style.color="red";
+        }
+      function func3(){
+        items=document.getElementById("para-3");
+      
+            items.style.color="blue";
+        
+    }
+      function func4(){
+        items=document.getElementById("para-4");
+        
+            items.style.color="red";
+        
+    }
+      function funcTag(){
+        items=document.getElementsByTagName("p");
+        for(let i=0;i<items.length;i++){
+            items[i].style.color="red";
+        }
+    }
+</script>

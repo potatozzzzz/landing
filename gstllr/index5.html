@@ -1,0 +1,91 @@
+
+<!-- <p>Paragraph 1</p>
+<p>Paragraph 2</p>
+
+<p>Paragraph 3</p>
+
+<p>Paragraph 4</p>
+
+<p>Paragraph 5</p>
+
+<p>Paragraph 6</p>
+
+<button onclick="changeAll()">Change</button>
+
+<script>
+    function changeAll(){
+        let items=document.querySelector("p");
+        for(let i=0;i<items.length;i++){
+            items[i].style.color="red";
+        }
+    }
+</script> -->
+
+<!-- <p class="item">Original Text 1</p>
+<p class="item">Original Text 2</p>
+<p class="item">Original Text 3</p>
+<p>Leave me alone</p>
+
+
+<button onclick="changeBtn()">Change All Text</button>
+
+
+<script>
+    function changeBtn(){
+      document.querySelectorAll('.item').innerHTML = "Updated Text";
+    }
+</script> -->
+
+<p class="para-1">Paragraph 1</p>
+<p class="para-1">Paragraph 2</p>
+<p class="para-2">Paragraph 3</p>
+<p id="para-3">Paragraph 4</p>
+<p id="para-4">Paragraph 5</p>
+<p>Paragraph 6</p>
+
+<button onclick="class1function()">Class 1</button>
+<button onclick="class2function()">Class 2</button>
+<button onclick="ID1function()">ID1</button>
+<button onclick="ID2function()">ID2</button>
+<button onclick="Tagfunction()">Tag</button>
+
+<script>
+    function class1function(){
+        items=document.querySelectorAll(".para-1");
+
+        for(let i=0;i<items.length;i++){
+            items[i].style.color="red";
+        }
+    }
+    function class2function(){
+        items=document.querySelector(".para-2");
+
+        
+            items.style.color="red";
+        
+    }
+    function ID1function(){
+        items=document.querySelector("#para-3");
+
+        
+            items.style.color="green";
+        
+    }
+    function ID2function(){
+        items=document.querySelector("#para-4");
+
+        
+            items.style.color="blue";
+        
+    }
+    function Tagfunction(){
+        items=document.querySelectorAll("p");
+
+        for(let i=0;i<items.length;i++){
+
+    
+            items[i].style.color="red";
+        }
+    }
+    
+</script>

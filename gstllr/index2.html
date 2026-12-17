@@ -1,0 +1,86 @@
+<!-- <!-- <p id="demo">Hello</p>
+<p id="newelement">Hello</p>
+<button onclick="changeText()">Click</button>
+
+
+<script>
+function changeText() {
+ let newelementChange = document.getElementById("newelement");
+ newelementChange.innerHTML = "This Change"
+ let para = document.getElementById("demo");
+  console.log(para)
+  para.innerHTML = "New Text Changed";
+}
+</script> -->
+
+<!-- <p id="demo">Hello</p>
+<button onclick="changeText()">Click</button>
+
+
+<script>
+function changeText() {
+  
+  let para = document.getElementById("demo");
+  para.style.color = "red";
+  para.style.fontSize="40px";
+  para.style.fontWeight="bold"
+  para.style.border="1px solid black";
+  para.style.padding="10px 20px 30px 40px";
+}
+</script> -->
+
+<!-- <p id="demo">Hello</p>
+<button onclick="changeText()">Click</button>
+
+
+<script>
+function changeText() {
+ 	document.getElementById("demo").innerHTML = Date();}
+</script> -->
+
+<!-- <p id="msg">Welcome Students 1</p>
+<p id="demo">Welcome Students 2</p> -->
+
+
+<!-- <button onclick="readText()">Read Text</button>
+
+
+<script>
+function readText() {
+    let b=document.getElementById("demo");
+    b.innerHTML="New Text Changed";
+  console.log(document.getElementById("msg").innerHTML);
+}
+</script> -->
+ 
+<p class="paragraph">Paragraph 1</p>
+<p class="paragraph">Paragraph 2</p>
+<p>Paragraph 3</p>
+
+<!-- <a>Link</a> -->
+
+<button onclick="changeAll()">Change All</button>
+<button onclick="changeAllwithQuery()">Change With Query</button>
+
+
+<script>
+function changeAll() {
+  let items = document.getElementsByClassName("paragraph");
+  console.log(items);
+  for (let i=0;i<items.length;i++)
+//   items[0].innerHTML = "New Paragraph";
+  items[i].style.color = "blue";
+  items[i].style.fontWeight = "bold";
+//   let linkchange= document.getElementsByTagName('a');
+//   linkchange[0].style.color="red";
+}
+
+function changeAllwithQuery(){
+    let items = document.querySelector(".paragraph")
+    console.log(items)
+    items.style.colo="blue";
+}
+</script>
+<!-- // Class name changes specific part while tag name selects all of the specified tag  -->
+
+ -->
