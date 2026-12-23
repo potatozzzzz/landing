@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SEC081BCT027</title>
+</head>
+<body>
+
+    <h2>Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+
+        Full Name:
+        <input type="text" id="name">
+        <br><br>
+
+        Email:
+        <input type="text" id="email">
+        <br><br>
+
+        Password:
+        <input type="password" id="password">
+        <br><br>
+
+        Confirm Password:
+        <input type="password" id="confirmPassword">
+        <br><br>
+
+        Age:
+        <input type="number" id="age">
+        <br><br>
+
+        <input type="checkbox" id="terms">
+        I agree to terms & conditions
+        <br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p id="error" style="color:red"></p>
+
+    <script>
+
+        function validateForm() {
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+            let age = document.getElementById("age").value;
+            let terms = document.getElementById("terms").checked;
+            let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+            let error = document.getElementById("error");
+
+            if (name == "") {
+                error.innerHTML = "Please enter your name";
+            }
+
+            else if (name.length < 3) {
+                error.innerHTML = "Name must be at least 3 characters";
+            }
+
+            else if (email == "") {
+                error.innerHTML = "Please enter your email";
+            }
+
+            else if (!pattern.test(email)) {
+                error.innerHTML = "Enter a valid email";
+            }
+
+            else if (password == "") {
+                error.innerHTML = "Please enter your password";
+            }
+
+            else if (password.length < 6) {
+                error.innerHTML = "Password must be at least 6 characters";
+            }
+
+            else if (confirmPassword == "") {
+                error.innerHTML = "Please confirm your password";
+            }
+
+            else if (password != confirmPassword) {
+                error.innerHTML = "Passwords do not match";
+            }
+
+            else if (age == "") {
+                error.innerHTML = "Please enter your age";
+            }
+
+            else if (age < 18) {
+                error.innerHTML = "Age must be 18 or above";
+            }
+
+            else if (terms == false) {
+                error.innerHTML = "Please accept terms and conditions";
+            }
+
+            else {
+                error.innerHTML = "";
+                alert("Registration successful!");
+            }
+
+            return false;
+        }
+
+    </script>
+
+</body>
+</html>

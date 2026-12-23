@@ -1,0 +1,63 @@
+<!-- <h1 id="changehere">Hello</h1>
+
+<button onclick="inputchfn()">Calculate Sum</button>
+
+<input id="inputnumber1" placeholder="number 1" type="text">
+<input id="inputnumber2" placeholder="number 2" type="text">
+
+<div id="output">Output</div>
+<div id="error">Both should be number</div>
+
+<style>
+    #error {
+        display: none;
+        color: red;
+        font-size: 120px;
+    }
+</style>
+
+<script>
+function inputchfn() {
+    let a = document.getElementById("inputnumber1");
+    let b = document.getElementById("inputnumber2");
+    let e = document.getElementById("error");
+    let o = document.getElementById("output");
+
+    let pattern = /^[0-9]+$/;
+
+    if (pattern.test(a.value) && pattern.test(b.value)) {
+        e.style.display = "none";
+        o.innerHTML = Number(a.value) + Number(b.value);
+    }
+    else {
+        e.style.display = "block";
+        e.innerHTML = "Both values should be numbers";
+    }
+}
+</script> -->
+
+<html>
+<body>
+
+    <input type="text" id="name">
+
+    <button onclick="savename()">Save</button>
+    <button onclick="getname()">Get</button>
+
+    <div id="fromlocal"></div>
+
+    <script>
+        function savename() {
+            let n = document.getElementById("name").value;
+            localStorage.setItem("username", n);
+        }
+
+        function getname() {
+            let n = localStorage.getItem("username");
+            document.getElementById("fromlocal").innerHTML = n;
+        }
+    </script>
+
+</body>
+</html>
+```

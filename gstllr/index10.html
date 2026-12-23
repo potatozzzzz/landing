@@ -1,0 +1,60 @@
+<html>
+    <head>
+        <title>SEC081BCT027</title>
+    </head>
+    <body>
+        <label>Number 1:</label>
+        <input type="text" id="num1" placeholder="Enter first number"><br><br>
+        <label>Number 2:</label>
+        <input type="text" id="num2" placeholder="Enter second number"><br><br>
+        
+        <button onclick="calculate('+')">Add</button>
+        <button onclick="calculate('-')">Subtract</button>
+        <button onclick="calculate('*')">Multiply</button>
+        <button onclick="calculate('/')">Division</button>
+        <p id="Result">Result</p>
+        <script>
+            function calculate(choice){
+                let a=document.getElementById("num1").value
+                let b=document.getElementById("num2").value
+
+          
+
+            let result
+            let pattern = /^[0-9]+$/
+
+            if(pattern.test(a) && pattern.test(b)){
+               
+            
+
+            
+            if(choice == '+'){
+                result = Number(a)+Number(b)
+            }
+             else if(choice == '-'){
+                result = Number(a)-Number(b)
+            }
+             else if(choice == '*'){
+                result = Number(a)*Number(b)
+            }
+            else if(choice == '/'){
+    if(b == 0){
+        result = "Cannot divide by zero"
+    }
+    else{
+        result = Number(a)/Number(b)
+    }
+}
+
+            document.getElementById("Result").innerHTML = result
+
+}
+else{
+     document.getElementById("Result").innerHTML = "Invalid"
+}
+
+
+            }
+        </script>
+    </body>
+</html>

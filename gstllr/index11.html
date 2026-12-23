@@ -1,0 +1,29 @@
+<html>
+    <head>
+        <title>SEC081BCT027</title>
+    </head>
+    <body>
+        <p id="para">Welcome to JavaScript Lab!</p>
+        <input type="text" id="new" placeholder="Enter any text">
+
+        <button onclick="changetext()">Change Text</button>
+        <button onclick="changecolor()">Change Color</button>
+
+        <script>
+            function changetext(){
+                let text=document.getElementById("new").value
+                document.getElementById("para").innerText=text
+            }
+
+            function changecolor(){
+                let par=document.getElementById("para")
+                if(par.style.color == "red"){
+                    par.style.color="black"
+                }
+                else {
+                    par.style.color="red"
+                }
+            }
+        </script>
+    </body>
+</html>
